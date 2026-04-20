@@ -1,66 +1,71 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { products } from '../lib/data';
+import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className={styles.main}>
+      <header className={styles.header}>
+        <div className={`${styles.container} ${styles.nav}`}>
+          <div className={styles.logo}>
+            <div className={styles.brandIcon}>
+              <div className={styles.brandDot}></div>
+              <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
+                 <path d="M15 4c0 4.5-4 10-12 16 4-6 5-11 5-16h7z" fill="var(--brand-color)" />
+              </svg>
+            </div>
+            <span className={styles.logoText}>semicolon</span>
+          </div>
+          {/* Add nav links if needed in future, keeping minimal for now */}
+        </div>
+      </header>
+
+      <div className={styles.container}>
+        <section className={`${styles.hero} animate-fade-in-up`}>
+          <h1 className={styles.heroTitle}>
+            Elevate your workspace. <br />
+            <span className={styles.accent}>Curated for you.</span>
+          </h1>
+          <p className={styles.heroSubtitle}>
+            Discover handpicked premium products and aesthetics that transform your 
+            desk into a station of absolute focus.
           </p>
+        </section>
+
+        <section className={styles.productsSection}>
+          {/* This is the fixed div / grid that automatically updates from the products array */}
+          <div className={`${styles.grid} animate-fade-in-up`} style={{ animationDelay: '0.2s' }}>
+            {products.map((product) => (
+              <a 
+                key={product.id} 
+                href={product.affiliateLink} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className={styles.card}
+              >
+                <div className={styles.imageWrapper}>
+                  {/* Using standard img for external flexibility */}
+                  <img src={product.imageUrl} alt={product.title} loading="lazy" />
+                </div>
+                <div className={styles.cardContent}>
+                  <h3 className={styles.cardTitle}>{product.title}</h3>
+                  <p className={styles.cardDesc}>{product.description}</p>
+                  <div className={styles.cardFooter}>
+                    <span className={styles.price}>{product.price}</span>
+                    <button className={styles.buyButton}>View Deal</button>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <footer className={styles.footer}>
+        <div className={styles.container}>
+          <p>© {new Date().getFullYear()} semicolon-blogs. All rights reserved.</p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
